@@ -1882,9 +1882,26 @@ header.scrolled .nav {
 }
 
 .cta-links svg {
+    flex-shrink: 0;
     width: 18px;
     height: 18px;
     color: var(--blue-bright);
+}
+
+/* celulares muito estreitos: mantém o e-mail em uma linha só */
+@media (max-width:355px) {
+    .cta-links {
+        font-size: 12.5px;
+    }
+
+    .cta-links a {
+        gap: 7px;
+    }
+
+    .cta-links svg {
+        width: 16px;
+        height: 16px;
+    }
 }
 
 .cta-orbi {
