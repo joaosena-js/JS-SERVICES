@@ -1936,6 +1936,16 @@ header.scrolled .nav {
     height: 20px;
 }
 
+.cta-chat {
+    display: block;
+    width: fit-content;
+    margin: 16px auto 0;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
 @media (max-width:560px) {
     .cta-final {
         padding: 56px 22px 0;

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atendimento | Nova Orbe</title>
+  <meta name="description" content="Peça seu orçamento e converse com a Nova Orbe pelo site.">
+  <meta name="theme-color" content="#070F33">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/atendimento.css">
+  <script src="/js/atendimento.js" defer></script>
+</head>
+
+<body class="pagina-atendimento">
+  <div class="topo">
+    <a href="/" aria-label="Nova Orbe, voltar ao site"><img src="/img/marca/logo-fundo-escuro.svg" alt="Nova Orbe" width="184" height="32"></a>
+    <a class="topo-link" target="_blank" rel="noopener"
+      href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento.">Prefiro o WhatsApp</a>
+  </div>
+
+  <noscript><p class="aviso-geral">O chat precisa de JavaScript. Fale pelo WhatsApp: (92) 98152-5939.</p></noscript>
+  <p id="carregando" class="aviso-geral" role="status">Carregando...</p>
+
+  <!-- ============ FORMULÁRIO E RETOMADA ============ -->
+  <main id="entrada" class="entrada" hidden>
+    <div class="entrada-texto">
+      <h1>Conte o que você precisa</h1>
+      <p>Preencha os dados e converse por aqui mesmo, sem criar conta.</p>
+      <p id="horario" class="horario" hidden></p>
+      <img src="/img/marca/orbi-acenando.webp" alt="" width="280" height="280">
+    </div>
+
+    <div class="cartao">
+      <div class="alternar" role="tablist" aria-label="Tipo de acesso">
+        <button type="button" role="tab" id="aba-novo" aria-controls="form-novo" aria-selected="true">Novo pedido</button>
+        <button type="button" role="tab" id="aba-retomar" aria-controls="form-retomar" aria-selected="false">Já tenho um atendimento</button>
+      </div>
+
+      <form id="form-novo" role="tabpanel" aria-labelledby="aba-novo" novalidate>
+        <div class="dupla">
+          <div class="campo">
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" autocomplete="given-name" maxlength="60" required>
+          </div>
+          <div class="campo">
+            <label for="sobrenome">Sobrenome</label>
+            <input id="sobrenome" name="sobrenome" autocomplete="family-name" maxlength="80" required>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="celular">Celular com DDD</label>
+          <input id="celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" placeholder="(92) 98888-7777" required>
+        </div>
+        <div class="campo">
+          <label for="email">E-mail <span class="opcional">(opcional)</span></label>
+          <input id="email" name="email" type="email" autocomplete="email" maxlength="160">
+        </div>
+        <div class="campo">
+          <label for="tipo">O que você precisa?</label>
+          <select id="tipo" name="tipo" required>
+            <option value="">Escolha uma opção</option>
+            <option value="planilha">Planilha</option>
+            <option value="documento">Documento</option>
+            <option value="apresentacao">Apresentação</option>
+            <option value="material_grafico">Material gráfico ou convite</option>
+            <option value="outro">Outro</option>
+          </select>
+        </div>
+        <div class="campo">
+          <label for="detalhe">Conte um pouco mais <span class="opcional">(opcional)</span></label>
+          <textarea id="detalhe" name="detalhe" rows="3" maxlength="2000"></textarea>
+        </div>
+        <!-- Armadilha para robôs: pessoas não veem este campo -->
+        <div class="armadilha" aria-hidden="true">
+          <label for="site">Não preencha</label>
+          <input id="site" name="site" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="robo"></div>
+        <p class="erro-form" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Iniciar atendimento</button>
+        <p class="nota">Usamos seus dados apenas para responder a este pedido. <a href="/privacidade">Privacidade</a></p>
+      </form>
+
+      <form id="form-retomar" role="tabpanel" aria-labelledby="aba-retomar" novalidate hidden>
+        <p class="apoio">Informe o celular usado no pedido e o código que apareceu na abertura.</p>
+        <div class="campo">
+          <label for="r-celular">Celular com DDD</label>
+          <input id="r-celular" name="celular" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="19" required>
+        </div>
+        <div class="campo">
+          <label for="r-codigo">Código de acesso</label>
+          <input id="r-codigo" name="codigo" class="codigo-campo" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="9" placeholder="XXXX-XXXX" required>
+        </div>
+        <div class="robo"></div>
+        <p class="erro-form" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Voltar ao atendimento</button>
+        <p class="nota">Perdeu o código? <a target="_blank" rel="noopener"
+            href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Perdi%20o%20c%C3%B3digo%20do%20meu%20atendimento.">Peça outro pelo WhatsApp</a>.</p>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============ CONVERSA ============ -->
+  <main id="chat" class="chat" hidden>
+    <div class="chat-topo">
+      <div>
+        <h1 id="chat-numero"></h1>
+        <p id="chat-status" role="status"></p>
+      </div>
+      <div class="chat-acoes">
+        <button type="button" id="btn-codigo" class="btn-leve">Novo código</button>
+        <button type="button" id="btn-sair" class="btn-leve">Sair deste aparelho</button>
+      </div>
+    </div>
+
+    <section id="guardar" class="guardar" aria-labelledby="guardar-titulo" hidden>
+      <h2 id="guardar-titulo">Guarde seu código de acesso</h2>
+      <p>Com ele e seu celular, você volta a esta conversa em qualquer aparelho. Ele aparece só agora.</p>
+      <p id="codigo" class="codigo"></p>
+      <div class="guardar-acoes">
+        <button type="button" id="btn-copiar" class="btn btn-primary btn-sm">Copiar</button>
+        <a id="btn-salvar" class="btn-leve" target="_blank" rel="noopener">Salvar no meu WhatsApp</a>
+        <button type="button" id="btn-guardei" class="btn-leve">Já guardei</button>
+      </div>
+    </section>
+
+    <div id="mensagens" class="mensagens" role="log" aria-label="Mensagens" tabindex="0"></div>
+
+    <form id="form-mensagem" class="escrever" novalidate>
+      <p class="erro-form" role="alert"></p>
+      <label class="so-leitor" for="texto">Sua mensagem</label>
+      <textarea id="texto" name="texto" rows="1" maxlength="2000" placeholder="Sua mensagem"></textarea>
+      <button class="btn btn-primary" type="submit">Enviar</button>
+      <p class="nota">Não envie senhas, documentos pessoais ou dados de cartão.</p>
+    </form>
+    <div id="encerrado" class="escrever" hidden>
+      <p>Este atendimento foi encerrado há mais de 30 dias.</p>
+      <button type="button" id="btn-novo" class="btn btn-primary">Abrir um novo</button>
+    </div>
+  </main>
+
+  <dialog id="dialogo" class="dialogo" aria-labelledby="dialogo-titulo">
+    <form method="dialog">
+      <h2 id="dialogo-titulo"></h2>
+      <p id="dialogo-texto"></p>
+      <div class="dialogo-acoes">
+        <button value="nao" class="btn-leve">Voltar</button>
+        <button id="dialogo-sim" value="sim" class="btn btn-primary btn-sm"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+
+</html>

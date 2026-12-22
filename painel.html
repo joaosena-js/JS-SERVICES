@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel de atendimento | Nova Orbe</title>
+  <meta name="description" content="Acesso restrito aos atendentes.">
+  <meta name="theme-color" content="#070F33">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/atendimento.css">
+  <meta name="robots" content="noindex, nofollow">
+  <script src="/js/painel.js" defer></script>
+</head>
+
+<body class="pagina-painel">
+  <div class="topo">
+    <img src="/img/marca/logo-fundo-escuro.svg" alt="Nova Orbe" width="184" height="32">
+    <div id="quem" class="quem" hidden><span id="quem-nome"></span><button type="button" id="btn-sair" class="topo-link">Sair</button></div>
+  </div>
+  <p id="carregando" class="aviso-geral" role="status">Carregando...</p>
+
+  <!-- ============ LOGIN ============ -->
+  <main id="login" class="login" hidden>
+    <div class="cartao">
+      <form id="form-senha" novalidate>
+        <h1>Painel de atendimento</h1>
+        <div class="campo"><label for="email">E-mail</label>
+          <input id="email" name="email" type="email" autocomplete="username" required></div>
+        <div class="campo"><label for="senha">Senha</label>
+          <input id="senha" name="senha" type="password" autocomplete="current-password" required></div>
+        <p class="erro-form" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Entrar</button>
+      </form>
+      <form id="form-fator" novalidate hidden>
+        <h1>Confirme que é você</h1>
+        <div id="cadastro" hidden>
+          <p class="apoio">Abra um aplicativo autenticador (Google Authenticator, Microsoft Authenticator ou outro) e leia o QR Code.</p>
+          <img id="qr" class="qr" alt="QR Code para o aplicativo autenticador" width="200" height="200">
+          <p class="apoio">Sem câmera? Digite esta chave no aplicativo:<br><code id="chave"></code></p>
+        </div>
+        <div class="campo"><label for="codigo">Código de 6 números do aplicativo</label>
+          <input id="codigo" name="codigo" class="codigo-campo" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></div>
+        <p class="erro-form" role="alert"></p>
+        <button class="btn btn-primary" type="submit">Confirmar</button>
+      </form>
+    </div>
+  </main>
+
+  <!-- ============ PAINEL ============ -->
+  <main id="painel" class="painel" hidden>
+    <section class="fila" aria-label="Atendimentos">
+      <div class="abas" role="tablist" aria-label="Situação">
+        <button type="button" role="tab" data-aba="fila" aria-selected="true">Aguardando atendimento <b></b></button>
+        <button type="button" role="tab" data-aba="meus" aria-selected="false">Meus atendimentos <b></b></button>
+        <button type="button" role="tab" data-aba="aguardando_cliente" aria-selected="false">Aguardando cliente <b></b></button>
+        <button type="button" role="tab" data-aba="encerrados" aria-selected="false">Encerrados</button>
+      </div>
+      <div class="busca"><label class="so-leitor" for="busca">Buscar por nome, número ou celular</label>
+        <input id="busca" type="search" maxlength="80" placeholder="Nome, número ou celular"></div>
+      <ul id="lista" class="lista"></ul>
+      <p id="vazio" class="vazio" hidden></p>
+    </section>
+
+    <section id="conversa" class="conversa" aria-label="Conversa">
+      <p id="escolha" class="vazio">Escolha um atendimento para ver a conversa.</p>
+      <div id="aberta" class="aberta" hidden>
+        <div class="chat-topo">
+          <button type="button" id="btn-voltar" class="btn-leve so-celular">Voltar</button>
+          <div>
+            <h1 id="c-nome"></h1>
+            <p id="c-status" role="status"></p>
+          </div>
+          <div class="chat-acoes">
+            <a id="btn-whats" class="btn-leve" target="_blank" rel="noopener">Avisar no WhatsApp</a>
+            <button type="button" id="btn-codigo" class="btn-leve">Gerar novo código</button>
+            <button type="button" id="btn-encerrar" class="btn-leve">Encerrar</button>
+          </div>
+        </div>
+        <details class="dados">
+          <summary>Dados e histórico</summary>
+          <dl id="c-dados"></dl>
+          <ol id="c-eventos"></ol>
+        </details>
+        <div id="mensagens" class="mensagens" role="log" aria-label="Mensagens" tabindex="0"></div>
+        <p id="erro-acao" class="erro-form" role="alert"></p>
+        <div id="area-assumir" class="escrever" hidden>
+          <button type="button" id="btn-assumir" class="btn btn-primary">Assumir atendimento</button>
+        </div>
+        <form id="form-mensagem" class="escrever" novalidate hidden>
+          <label class="so-leitor" for="texto">Resposta</label>
+          <textarea id="texto" rows="1" maxlength="2000" placeholder="Escreva sua resposta"></textarea>
+          <button class="btn btn-primary" type="submit">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="dlg-encerrar" class="dialogo" aria-labelledby="enc-titulo">
+    <form method="dialog">
+      <h2 id="enc-titulo">Encerrar atendimento</h2>
+      <div class="campo"><label for="resultado">Resultado</label>
+        <select id="resultado">
+          <option value="aceito">Orçamento aceito</option>
+          <option value="nao_aceito">Orçamento não aceito</option>
+          <option value="sem_resposta">Sem resposta do cliente</option>
+          <option value="fora_do_escopo">Fora do escopo</option>
+        </select></div>
+      <div class="dialogo-acoes">
+        <button value="nao" class="btn-leve">Voltar</button>
+        <button value="sim" class="btn btn-primary btn-sm">Encerrar atendimento</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-codigo" class="dialogo" aria-labelledby="cod-titulo">
+    <form method="dialog">
+      <h2 id="cod-titulo">Gerar novo código</h2>
+      <p id="cod-texto">O código atual deixa de valer e o cliente sai dos aparelhos em que está. Antes, confirme que o pedido veio do celular cadastrado.</p>
+      <p id="cod-valor" class="codigo" hidden></p>
+      <div class="dialogo-acoes">
+        <button value="nao" class="btn-leve">Fechar</button>
+        <button type="button" id="cod-gerar" class="btn btn-primary btn-sm">Gerar código</button>
+        <a id="cod-enviar" class="btn btn-primary btn-sm" target="_blank" rel="noopener" hidden>Enviar ao celular cadastrado</a>
+      </div>
+    </form>
+  </dialog>
+</body>
+
+</html>
