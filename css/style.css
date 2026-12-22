@@ -1853,6 +1853,40 @@ header.scrolled .nav {
     width: 2200px;
 }
 
+/* e-mail e Instagram abaixo do botão da chamada final */
+.cta-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 28px;
+    margin-top: 22px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #D3DEF8;
+}
+
+.cta-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 9px 0;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    transition: color .2s;
+}
+
+.cta-links a:hover {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.cta-links svg {
+    width: 18px;
+    height: 18px;
+    color: var(--blue-bright);
+}
+
 .cta-orbi {
     width: min(340px, 78%);
     margin: 26px auto 0;
