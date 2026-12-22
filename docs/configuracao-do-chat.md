@@ -26,7 +26,7 @@ Ficam em Vercel > projeto `novaorbe` > Settings > Environment Variables. Depois 
 | `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID` | Não | Bot criado no @BotFather |
 
 A chave secreta dá acesso total ao banco. Nunca a coloque no código, no GitHub ou em mensagens.
-Trocar essa chave é seguro: apenas zera a contagem de tentativas por endereço IP.
+Trocar essa chave é seguro: apenas zera a contagem de tentativas de acesso.
 
 ## Criar um atendente
 
