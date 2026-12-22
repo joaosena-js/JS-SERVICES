@@ -22,7 +22,7 @@ try {
 
 // ---------------------------------------------------------
 // TELA DE CARREGAMENTO (preloader)
-// Esconde a tela do robô assim que a página carrega, com um
+// Esconde a tela do Orbi assim que a página carrega, com um
 // tempo mínimo de exibição (para não "piscar" em conexões
 // muito rápidas) e uma trava de segurança: mesmo que algum
 // recurso externo nunca termine de carregar, a tela some
@@ -158,7 +158,7 @@ if (finePointer && !reduceMotion) {
 
 // ---------------------------------------------------------
 // INCLINAÇÃO 3D DA ILUSTRAÇÃO DO HERO (tilt)
-// A grade de cartões inclina alguns graus na direção do
+// A cena com o Orbi e os materiais inclina alguns graus na direção do
 // mouse. Só no computador e sem movimento reduzido.
 // ---------------------------------------------------------
 const assembler = document.getElementById('assembler');

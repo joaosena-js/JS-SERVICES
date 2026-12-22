@@ -4,19 +4,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>João Sena | Planilhas, Apresentações, Documentos e Materiais Gráficos</title>
+  <title>Nova Orbe | Planilhas, Apresentações, Documentos e Materiais Gráficos</title>
   <meta name="description"
-    content="João Sena cria planilhas, apresentações, documentos e materiais gráficos profissionais para estudantes, autônomos e pequenos negócios. Orçamento pelo WhatsApp.">
-  <meta name="theme-color" content="#070B16">
+    content="A Nova Orbe cria planilhas, apresentações, documentos e materiais gráficos profissionais para estudantes, autônomos e pequenos negócios. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#070F33">
 
   <!-- Texto que aparece quando o link do site é compartilhado (WhatsApp, LinkedIn etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="João Sena | Planilhas, Apresentações, Documentos e Materiais Gráficos">
+  <meta property="og:title" content="Nova Orbe | Planilhas, Apresentações, Documentos e Materiais Gráficos">
   <meta property="og:description"
-    content="Transformo suas ideias em materiais profissionais. Orçamento pelo WhatsApp.">
+    content="Da bagunça para um mundo novo. Planilhas, documentos e apresentações sob medida, com orçamento pelo WhatsApp.">
+  <meta property="og:site_name" content="Nova Orbe">
+  <!-- Se o endereço do site mudar, troque também nas duas linhas abaixo -->
+  <meta property="og:url" content="https://xuao.vercel.app/">
+  <meta property="og:image" content="https://xuao.vercel.app/img/marca/compartilhar.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Nova Orbe: da bagunça para um mundo novo">
+  <meta name="twitter:card" content="summary_large_image">
 
-  <link rel="icon" href="favicon.ico">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
 
   <!-- Marca que o JavaScript está ativo. As animações de entrada só escondem
        o conteúdo quando essa classe existe, então sem JS o site continua legível. -->
@@ -26,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;700;800&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://unpkg.com/lucide@0.525.0/dist/umd/lucide.min.js" defer></script>
@@ -35,6 +45,38 @@
 
 <body>
 
+  <!-- =========================================================
+       LOGO E ÍCONES DA NOVA ORBE
+       Desenhados uma vez aqui e reaproveitados com
+       <svg><use href="#nome"></use></svg>. O nome "NOVA ORBE" usa
+       a cor do texto de onde o logo está, por isso fica branco no
+       fundo escuro e azul-escuro no fundo claro.
+       ========================================================= -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="logo-nova-orbe" viewBox="-104 -104 1189 208">
+      <path d="M-44 -89.8C-14 -78 20 -8 44 22V-89.8A100 100 0 0 1 44 89.8C14 78 -20 8 -44 -22V89.8A100 100 0 0 1 -44 -89.8Z" fill="#1F5BFF" />
+      <circle cx="15" cy="-74" r="17" fill="#FFB45C" />
+      <path fill="currentColor" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"
+        d="M156.25 40.50L146.13 40.50L146.13-40.50L156.67-40.50L238.04 28L238.15 28L238.15-40.50L248.27-40.50L248.27 40.50L237.72 40.50L156.36-28.58L156.25-28.58L156.25 40.50M328.82 42.19L307.57 42.19Q295.70 42.19 288.06 40.58Q280.41 38.97 276.11 34.65Q271.81 30.32 270.10 22.20Q268.39 14.08 268.39 1.05L268.39-1.05Q268.39-11.81 269.44-19.12Q270.50-26.42 273.08-31.01Q275.66-35.60 280.12-38.02Q284.58-40.45 291.33-41.32Q298.08-42.19 307.57-42.19L328.82-42.19Q338.31-42.19 345.06-41.32Q351.81-40.45 356.27-38.02Q360.72-35.60 363.31-31.01Q365.89-26.42 366.95-19.12Q368-11.81 368-1.05L368 1.05Q368 14.08 366.29 22.20Q364.57 30.32 360.28 34.65Q355.98 38.97 348.33 40.58Q340.69 42.19 328.82 42.19M307.57 33.43L328.82 33.43Q336.36 33.43 341.53 32.91Q346.70 32.38 349.94 30.64Q353.18 28.90 354.90 25.37Q356.61 21.83 357.24 15.93Q357.88 10.02 357.88 1.05L357.88-1.05Q357.88-10.34 357.24-16.35Q356.61-22.36 354.90-25.84Q353.18-29.32 349.94-30.93Q346.70-32.54 341.53-32.99Q336.36-33.43 328.82-33.43L307.57-33.43Q300.03-33.43 294.86-32.99Q289.69-32.54 286.45-30.93Q283.20-29.32 281.49-25.84Q279.78-22.36 279.14-16.35Q278.51-10.34 278.51-1.05L278.51 1.05Q278.51 10.02 279.14 15.93Q279.78 21.83 281.49 25.37Q283.20 28.90 286.45 30.64Q289.69 32.38 294.86 32.91Q300.03 33.43 307.57 33.43M438.74 40.50L425.24 40.50L381.58-40.50L393.18-40.50L431.99 33.33L470.80-40.50L482.25-40.50L438.74 40.50M504.42 40.50L492.61 40.50L539.86-40.50L553.36-40.50L600.61 40.50L588.79 40.50L578.67 21.94L514.54 21.94L504.42 40.50M546.61-33.75L519.61 13.50L573.61 13.50L546.61-33.75M708.34 42.19L687.08 42.19Q675.22 42.19 667.57 40.58Q659.93 38.97 655.63 34.65Q651.33 30.32 649.62 22.20Q647.90 14.08 647.90 1.05L647.90-1.05Q647.90-11.81 648.96-19.12Q650.01-26.42 652.60-31.01Q655.18-35.60 659.64-38.02Q664.09-40.45 670.84-41.32Q677.59-42.19 687.08-42.19L708.34-42.19Q717.83-42.19 724.58-41.32Q731.33-40.45 735.78-38.02Q740.24-35.60 742.83-31.01Q745.41-26.42 746.46-19.12Q747.52-11.81 747.52-1.05L747.52 1.05Q747.52 14.08 745.80 22.20Q744.09 30.32 739.79 34.65Q735.49 38.97 727.85 40.58Q720.20 42.19 708.34 42.19M687.08 33.43L708.34 33.43Q715.88 33.43 721.05 32.91Q726.21 32.38 729.46 30.64Q732.70 28.90 734.41 25.37Q736.13 21.83 736.76 15.93Q737.39 10.02 737.39 1.05L737.39-1.05Q737.39-10.34 736.76-16.35Q736.13-22.36 734.41-25.84Q732.70-29.32 729.46-30.93Q726.21-32.54 721.05-32.99Q715.88-33.43 708.34-33.43L687.08-33.43Q679.54-33.43 674.38-32.99Q669.21-32.54 665.96-30.93Q662.72-29.32 661.01-25.84Q659.29-22.36 658.66-16.35Q658.03-10.34 658.03-1.05L658.03 1.05Q658.03 10.02 658.66 15.93Q659.29 21.83 661.01 25.37Q662.72 28.90 665.96 30.64Q669.21 32.38 674.38 32.91Q679.54 33.43 687.08 33.43M767.84 40.50L767.84-40.50L822.06-40.50Q833.92-40.50 841.17-39.45Q848.42-38.39 852.17-35.81Q855.91-33.22 857.23-28.74Q858.55-24.26 858.55-17.40L858.55-15.29Q858.55-8.96 857.04-4.40Q855.54 0.16 851.27 2.98Q847 5.80 838.61 6.96L856.23 40.50L846.10 40.50L828.86 7.70Q827.80 7.75 826.67 7.75Q825.54 7.75 824.32 7.75L777.97 7.75L777.97 40.50L767.84 40.50M777.97-31.75L777.97-1L822.74-1Q831.76-1 836.95-1.61Q842.15-2.21 844.60-3.74Q847.05-5.27 847.74-8.07Q848.42-10.86 848.42-15.29L848.42-17.40Q848.42-22.41 847.47-25.31Q846.52-28.21 843.68-29.58Q840.83-30.96 835.19-31.35Q829.54-31.75 820.10-31.75L777.97-31.75M940.99 40.50L880.93 40.50L880.93-40.50L945.48-40.50Q954.65-40.50 960.53-38.79Q966.41-37.07 969.23-32.72Q972.06-28.37 972.06-20.41Q972.06-13.24 968.73-8.54Q965.41-3.85 958.56-3.37Q967.52-2.48 971.47 3.03Q975.43 8.54 975.43 16.88Q975.43 24.10 973.77 28.74Q972.11 33.38 968.21 35.94Q964.30 38.50 957.63 39.50Q950.96 40.50 940.99 40.50M891.06-32.06L891.06-6.75L938.25-6.75Q946.43-6.75 951.65-7.33Q956.87-7.91 959.40-10.76Q961.93-13.61 961.93-20.41Q961.93-25.73 960.43-28.21Q958.92-30.69 955.34-31.38Q951.75-32.06 945.48-32.06L891.06-32.06M891.06 1.69L891.06 32.06L940.99 32.06Q948.22 32.06 952.94 31.69Q957.66 31.32 960.37 29.90Q963.09 28.48 964.20 25.39Q965.31 22.31 965.31 16.88Q965.31 11.29 963.22 8.17Q961.14 5.06 957.42 3.69Q953.70 2.32 948.80 2Q943.89 1.69 938.25 1.69L891.06 1.69M1076.55 40.50L995.55 40.50L995.55-40.50L1075.07-40.50L1075.07-32.06L1005.67-32.06L1005.67-5.06L1072.17-5.06L1072.17 3.38L1005.67 3.38L1005.67 32.06L1076.55 32.06" />
+    </symbol>
+    <symbol id="icone-planilha" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="36" height="34" rx="5"/><path d="M6 17H42M6 28H42M18 17V41M30 17V28"/></g>
+      <circle cx="30" cy="34.5" r="3.6" fill="#FFB45C" />
+    </symbol>
+    <symbol id="icone-apresentacao" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="5"/><path d="M24 32V37M16 42L24 37L32 42M15 25V21M24 25V16"/></g>
+      <circle cx="33" cy="20" r="3.6" fill="#FFB45C" />
+    </symbol>
+    <symbol id="icone-documento" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6H14a5 5 0 0 0-5 5v26a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V17Z"/><path d="M28 6V17H39M17 25H31M17 33H24"/></g>
+      <circle cx="31" cy="33" r="3.6" fill="#FFB45C" />
+    </symbol>
+    <symbol id="icone-convite" viewBox="0 0 48 48">
+      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="27" rx="5"/><path d="M8 14L21 25.5a4.5 4.5 0 0 0 6 0L40 14"/></g>
+      <circle cx="24" cy="8" r="3.6" fill="#FFB45C" />
+    </symbol>
+  </svg>
+
   <!-- Link escondido que aparece ao navegar com a tecla Tab (acessibilidade) -->
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
@@ -42,12 +84,11 @@
        TELA DE CARREGAMENTO
        Some sozinha assim que a página carrega (ou, no máximo,
        depois de 3s, veja a "trava de segurança" no script).
-       Troque a imagem "robot-loader.webp" caso queira usar outro
-       personagem/logo.
+       O robô é o Orbi, mascote da Nova Orbe (img/marca/).
        ========================================================= -->
   <div id="preloader" aria-hidden="true">
-    <img src="img/robot-loader.webp" alt="" class="loader-bot" width="132" height="132">
-    <div class="loader-brand"><span class="brand-mark">JS</span>João Sena</div>
+    <img src="img/marca/orbi-loader.webp" alt="" class="loader-bot" width="320" height="285">
+    <div class="loader-brand"><svg class="logo"><use href="#logo-nova-orbe"></use></svg></div>
     <div class="loader-text">carregando<span class="loader-dots">...</span></div>
     <div class="loader-bar">
       <div class="loader-bar-fill"></div>
@@ -62,9 +103,8 @@
   <header id="header">
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <nav class="nav" aria-label="Menu principal">
-      <a href="#top" class="brand">
-        <span class="brand-mark">JS</span>
-        João Sena
+      <a href="#top" class="brand" aria-label="Nova Orbe, voltar ao início">
+        <svg class="logo" aria-hidden="true"><use href="#logo-nova-orbe"></use></svg>
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#servicos">Serviços</a>
@@ -90,7 +130,7 @@
     <span id="conteudo"></span>
 
     <!-- =========================================================
-         SEÇÃO 1 — HERO (fundo escuro com "aurora" animada)
+         SEÇÃO 1 — HERO (espaço, órbitas e o horizonte de um planeta)
          Cada palavra do título está em um <span class="w"> para
          entrar uma de cada vez. Se mudar o título, mantenha um
          <span class="w"> por palavra (ou apague os spans, que o
@@ -98,22 +138,27 @@
          ========================================================= -->
     <section class="hero">
       <div class="hero-bg" aria-hidden="true">
-        <span class="blob b1"></span>
-        <span class="blob b2"></span>
-        <span class="blob b3"></span>
-        <span class="hero-grid-lines"></span>
+        <span class="stars"></span>
+        <svg class="orbits" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          <g fill="none" stroke="#8FD3FF" stroke-width="1.5">
+            <ellipse cx="860" cy="400" rx="400" ry="150" transform="rotate(-14 860 400)" opacity=".34" />
+            <ellipse cx="860" cy="400" rx="590" ry="240" transform="rotate(-14 860 400)" opacity=".22" />
+            <ellipse cx="860" cy="400" rx="800" ry="345" transform="rotate(-14 860 400)" opacity=".13" />
+          </g>
+        </svg>
+        <span class="planet"></span>
       </div>
 
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="eyebrow"><span class="eyebrow-dot"></span>DISPONÍVEL PARA NOVOS PROJETOS</span>
           <h1>
-            <span class="w">Transformo</span> <span class="w">suas</span> <span class="w">ideias</span>
-            <span class="w">em</span> <span class="accent"><span class="w">materiais</span> <span
-                class="w">profissionais</span></span>
+            <span class="w">Da</span> <span class="w">bagunça</span> <span class="w">para</span>
+            <span class="w">um</span> <span class="accent"><span class="w">mundo</span> <span
+                class="w">novo.</span></span>
           </h1>
-          <p class="lead">Planilhas, apresentações, documentos e materiais gráficos personalizados para estudantes,
-            profissionais e pequenas empresas.</p>
+          <p class="lead">Transformo suas ideias em materiais profissionais: planilhas, apresentações, documentos e
+            materiais gráficos para estudantes, profissionais e pequenas empresas.</p>
           <div class="hero-actions">
             <a href="#servicos" class="btn btn-primary"><i data-lucide="file-text"></i>Solicitar Orçamento</a>
             <a href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
@@ -127,65 +172,17 @@
           </div>
         </div>
 
-        <!-- Ilustração animada: 9 "cartões" (planilha, documento, slide...) que chegam
-             espalhados e se organizam em grade. No computador, a grade inclina
-             levemente acompanhando o mouse (ver "tilt" no script). -->
+        <!-- Ilustração animada: o Orbi no centro e quatro materiais que chegam
+             espalhados e entram em órbita ao redor dele. As maquetes são
+             exemplos ilustrativos. No computador, a cena inclina levemente
+             acompanhando o mouse (ver "tilt" no script). -->
         <div class="assembler" aria-hidden="true">
           <div class="assembler-grid" id="assembler">
-            <div class="chip c1"><i data-lucide="grid-3x3"></i><span class="tag">Planilha</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c2"><i data-lucide="file-text"></i><span class="tag">Documento</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c3"><i data-lucide="presentation"></i><span class="tag">Slides</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c4"><i data-lucide="image"></i><span class="tag">Gráfico</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c5"><i data-lucide="check-check"></i><span class="tag">Organizado</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c6"><i data-lucide="bar-chart-3"></i><span class="tag">Dashboard</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c7"><i data-lucide="folder"></i><span class="tag">Arquivo</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c8"><i data-lucide="sparkles"></i><span class="tag">Pronto</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
-            <div class="chip c9"><i data-lucide="file-check-2"></i><span class="tag">Currículo</span>
-              <div>
-                <div class="bar"></div>
-                <div class="bar short"></div>
-              </div>
-            </div>
+            <div class="mat m1"><img src="img/marca/maquete-planilha.webp" alt="" width="560" height="450"></div>
+            <div class="mat m2"><img src="img/marca/maquete-documento.webp" alt="" width="360" height="509"></div>
+            <div class="mat m3"><img src="img/marca/maquete-slide.webp" alt="" width="520" height="293"></div>
+            <div class="mat m4"><img src="img/marca/maquete-convite.webp" alt="" width="320" height="457"></div>
+            <img class="hero-orbi" src="img/marca/orbi-acenando.webp" alt="" width="960" height="685">
           </div>
         </div>
       </div>
@@ -231,6 +228,8 @@
     <section class="problems section-pad" id="problemas">
       <div class="wrap">
         <div class="head center reveal">
+          <img class="head-orbi" src="img/marca/orbi-pensando.webp" alt="" loading="lazy" decoding="async" width="480"
+            height="450">
           <span class="kicker"><b>01</b>Diagnóstico</span>
           <h2>Você enfrenta algum destes problemas?</h2>
         </div>
@@ -280,7 +279,7 @@
         </div>
         <div class="service-grid reveal-stagger">
           <div class="service-card spot s1">
-            <div class="service-icon"><i data-lucide="grid-3x3"></i></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-planilha"></use></svg></div>
             <h3>Planilhas</h3>
             <ul>
               <li><i data-lucide="dot"></i>Controle Financeiro</li>
@@ -291,7 +290,7 @@
             </ul>
           </div>
           <div class="service-card spot s2">
-            <div class="service-icon"><i data-lucide="presentation"></i></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-apresentacao"></use></svg></div>
             <h3>Apresentações</h3>
             <ul>
               <li><i data-lucide="dot"></i>TCC</li>
@@ -302,7 +301,7 @@
             </ul>
           </div>
           <div class="service-card spot s3">
-            <div class="service-icon"><i data-lucide="file-text"></i></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-documento"></use></svg></div>
             <h3>Documentos</h3>
             <ul>
               <li><i data-lucide="dot"></i>Trabalhos Acadêmicos</li>
@@ -313,9 +312,10 @@
             </ul>
           </div>
           <div class="service-card spot s4">
-            <div class="service-icon"><i data-lucide="palette"></i></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-convite"></use></svg></div>
             <h3>Materiais Gráficos</h3>
             <ul>
+              <li><i data-lucide="dot"></i>Convites</li>
               <li><i data-lucide="dot"></i>Portfólios</li>
               <li><i data-lucide="dot"></i>Folders</li>
               <li><i data-lucide="dot"></i>Cartilhas</li>
@@ -479,7 +479,7 @@
           </button>
 
           <div class="port-card">
-            <div class="port-thumb" style="background:linear-gradient(135deg,#E08A2E,#F0A64C)">
+            <div class="port-thumb" style="background:linear-gradient(135deg,var(--night),var(--blue-deep))">
               <div class="mock-lines"><i style="width:50%"></i><i style="width:65%"></i><i style="width:35%"></i></div>
               <i data-lucide="briefcase"></i>
             </div>
@@ -489,7 +489,7 @@
           </div>
 
           <div class="port-card">
-            <div class="port-thumb" style="background:linear-gradient(135deg,var(--blue-deep),#2A4FC7)">
+            <div class="port-thumb" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue))">
               <div class="mock-lines"><i style="width:70%"></i><i style="width:55%"></i><i style="width:60%"></i><i
                   style="width:40%"></i></div>
               <i data-lucide="book-open"></i>
@@ -500,7 +500,7 @@
           </div>
 
           <div class="port-card">
-            <div class="port-thumb" style="background:linear-gradient(135deg,#0C8F65,var(--green))">
+            <div class="port-thumb" style="background:linear-gradient(135deg,var(--blue),#5B9BFF)">
               <div class="mock-lines"><i style="width:60%"></i><i style="width:45%"></i><i style="width:68%"></i></div>
               <i data-lucide="layout-template"></i>
             </div>
@@ -527,9 +527,9 @@
           </div>
         </div>
         <div class="about-text reveal">
-          <span class="kicker"><b>06</b>Quem sou</span>
+          <span class="kicker"><b>06</b>Quem está por trás</span>
           <h2>João Sena</h2>
-          <p>Me chamo João, tenho formação Técnica em Informática para Internet e sou estudante de Análise e
+          <p>Me chamo João e sou o criador da Nova Orbe. Tenho formação Técnica em Informática para Internet e sou estudante de Análise e
             Desenvolvimento de Sistemas. Meu trabalho é transformar informações em materiais organizados, profissionais
             e fáceis de utilizar.</p>
           <div class="about-tags">
@@ -548,13 +548,15 @@
     <section class="testi section-pad" id="depoimentos">
       <div class="wrap">
         <div class="cta-final reveal">
-          <span class="cta-glow g1" aria-hidden="true"></span>
-          <span class="cta-glow g2" aria-hidden="true"></span>
+          <span class="stars" aria-hidden="true"></span>
+          <span class="planet" aria-hidden="true"></span>
           <h2>Vamos tirar seu projeto do papel?</h2>
           <p>Entre em contato e receba um orçamento personalizado.</p>
           <a href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
             target="_blank" rel="noopener" class="btn btn-whats">
             <i data-lucide="message-circle"></i>Fale comigo</a>
+          <img class="cta-orbi" src="img/marca/orbi-comemorando.webp" alt="" loading="lazy" decoding="async" width="800"
+            height="604">
         </div>
       </div>
     </section>
@@ -568,7 +570,7 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="foot-brand"><span class="brand-mark">JS</span>João Sena</div>
+          <div class="foot-brand"><svg class="logo" role="img" aria-label="Nova Orbe"><use href="#logo-nova-orbe"></use></svg></div>
           <p class="foot-about">Planilhas, apresentações, documentos e materiais gráficos que organizam suas
             ideias com clareza e profissionalismo.</p>
           <div class="foot-social">
@@ -593,7 +595,7 @@
         </div>
       </div>
       <div class="foot-bottom">
-        <span>© 2026 João Sena. Todos os direitos reservados.</span>
+        <span>© 2026 Nova Orbe, por João Sena. Todos os direitos reservados.</span>
         <span>Feito com organização e atenção aos detalhes.</span>
       </div>
     </div>
