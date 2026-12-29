@@ -725,6 +725,13 @@ header.scrolled .nav {
     text-wrap: balance;
 }
 
+/* telas bem estreitas: "Transformamos" precisa caber em uma linha */
+@media (max-width: 359px) {
+    .hero h1 {
+        font-size: 10.4vw;
+    }
+}
+
 /* cada palavra do título sobe com um pequeno atraso em relação à anterior */
 .hero h1 .w {
     display: inline-block;
