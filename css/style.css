@@ -2559,6 +2559,21 @@ html:not(.js) #preloader {
     overflow-wrap: anywhere;
 }
 
+/* textos justificados (página Sobre). A hifenização evita espaços largos
+   entre as palavras. Títulos e textos centralizados ficam como estão. */
+.justified :is(.lead, .prose p, .info-card dd, .mv-card p, .values p, .commit li span) {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
+
+/* no celular, as frases curtas da lista ficariam com espaços muito largos */
+@media (max-width: 600px) {
+    .justified .commit li span {
+        text-align: left;
+    }
+}
+
 /* página de documento (política de privacidade) */
 .prose-doc>* {
     max-width: 740px;
