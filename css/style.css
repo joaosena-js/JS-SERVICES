@@ -1,4 +1,21 @@
 /* =========================================================
+       FONTES (arquivos em /fonts, licença SIL Open Font License 1.1)
+       ========================================================= */
+@font-face {
+    font-family: 'Montserrat';
+    src: url("../fonts/montserrat.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Michroma';
+    src: url("../fonts/michroma.woff2") format("woff2");
+    font-weight: 400;
+    font-display: swap;
+}
+
+/* =========================================================
        VARIÁVEIS DE COR E ESTILO
        Para trocar a paleta do site inteiro, mude só os valores
        aqui embaixo, todo o resto do CSS usa essas variáveis.
@@ -28,8 +45,8 @@
     --white: #FFFFFF;
     --line: #DDE6F7;
     /* cor das bordas/divisórias sutis */
-    --blue-soft: #E3EDFF;
-    /* azul clarinho, fundo de etiquetas */
+    --blue-soft: #EAF1FF;
+    /* azul clarinho, fundo de etiquetas (contraste de 4,6:1 com o Azul Orbe) */
     --radius: 18px;
     /* raio de borda padrão dos cards */
     --ease: cubic-bezier(.2, .7, .2, 1);
@@ -115,10 +132,20 @@ section {
 
 /* contorno visível só para quem navega pelo teclado */
 :focus-visible {
-    outline: 2px solid var(--blue-bright);
+    outline: 3px solid var(--blue);
     outline-offset: 3px;
-    border-radius: 6px;
 }
+
+/* sobre fundo escuro o contorno fica claro, para continuar visível */
+:is(header:not(.scrolled), header.menu-open, .hero, .page-hero, .marquee, .diff, .cta-final, footer) :focus-visible {
+    outline-color: var(--blue-bright);
+}
+
+/* o foco vai para o <main> ao usar "Pular para o conteúdo", sem contorno na página inteira */
+main:focus {
+    outline: none;
+}
+
 
 .skip-link {
     position: fixed;
@@ -284,6 +311,48 @@ section {
     transform: translateY(-2px);
 }
 
+/* botão secundário, só contorno, para fundos escuros */
+.btn-ghost {
+    background: rgba(255, 255, 255, .04);
+    color: #fff;
+    box-shadow: inset 0 0 0 1.5px rgba(143, 211, 255, .55);
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, .1);
+    transform: translateY(-2px);
+}
+
+/* link de texto com seta */
+.text-link,
+.service-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue);
+}
+
+.text-link:hover,
+.service-link:hover {
+    color: var(--blue-deep);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.text-link svg,
+.service-link svg {
+    width: 17px;
+    height: 17px;
+    transition: transform .25s var(--ease);
+}
+
+.text-link:hover svg,
+.service-link:hover svg {
+    transform: translateX(3px);
+}
+
 /* =========================================================
        CABEÇALHO / MENU
        Começa transparente sobre o hero escuro e ganha fundo de
@@ -382,7 +451,8 @@ header.scrolled .nav {
 }
 
 .nav-links a:hover,
-.nav-links a.active {
+.nav-links a.active,
+.nav-links a[aria-current] {
     opacity: 1;
 }
 
@@ -401,7 +471,8 @@ header.scrolled .nav {
     transition: transform .3s var(--ease);
 }
 
-.nav-links a.active::after {
+.nav-links a.active::after,
+.nav-links a[aria-current]::after {
     transform: scale(1);
 }
 
@@ -456,8 +527,13 @@ header.scrolled .nav {
         display: block;
     }
 
+    /* o texto some da tela, mas continua disponível para leitores de tela */
     .nav-right .btn-sm span {
-        display: none;
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
     }
 
     .nav-right .btn-sm {
@@ -715,17 +791,17 @@ header.scrolled .nav {
     animation: fade-up .8s .65s var(--ease) both;
 }
 
-.hero .btn-primary {
+:is(.hero, .page-hero) .btn-primary {
     background: #fff;
     color: var(--ink);
     box-shadow: 0 10px 30px -10px rgba(143, 211, 255, .5);
 }
 
-.hero .btn-primary:hover {
+:is(.hero, .page-hero) .btn-primary:hover {
     background: #E3EDFF;
 }
 
-.hero .btn-primary::after {
+:is(.hero, .page-hero) .btn-primary::after {
     background: linear-gradient(110deg, transparent 30%, rgba(31, 91, 255, .15) 50%, transparent 70%);
 }
 
@@ -924,6 +1000,51 @@ header.scrolled .nav {
     animation-play-state: paused;
 }
 
+/* botão que pausa as animações contínuas da página */
+.motion-toggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    cursor: pointer;
+    color: #D3DEF8;
+    background: linear-gradient(90deg, rgba(11, 42, 138, 0), var(--blue-deep) 35%);
+}
+
+.motion-toggle:hover {
+    color: #fff;
+}
+
+.motion-toggle:focus-visible {
+    outline-offset: -4px;
+}
+
+.motion-toggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.motion-toggle .when-off,
+.motion-paused .motion-toggle .when-on,
+html:not(.js) .motion-toggle {
+    display: none;
+}
+
+.motion-paused .motion-toggle .when-off {
+    display: block;
+}
+
+.motion-paused :is(.marquee-track, .mat img, .hero-orbi),
+.motion-paused .eyebrow-dot::after,
+.motion-paused .float-wa::before {
+    animation-play-state: paused !important;
+}
+
 .marquee ul {
     display: flex;
     flex-shrink: 0;
@@ -1026,7 +1147,7 @@ header.scrolled .nav {
 }
 
 /* =========================================================
-       SEÇÃO "PROBLEMAS QUE RESOLVO"
+       SEÇÃO "PROBLEMAS QUE RESOLVEMOS"
        ========================================================= */
 .problems {
     background: var(--bg);
@@ -1169,6 +1290,8 @@ header.scrolled .nav {
 }
 
 .service-card {
+    display: flex;
+    flex-direction: column;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 28px 24px;
@@ -1256,6 +1379,14 @@ header.scrolled .nav {
     height: 13px;
     color: var(--slate-light);
     flex-shrink: 0;
+}
+
+/* pedido de orçamento do serviço, alinhado na base dos quatro cards */
+.service-link {
+    margin-top: auto;
+    padding-top: 16px;
+    font-size: 14px;
+    align-self: flex-start;
 }
 
 /* cor de cada categoria de serviço. O verde é exclusivo de Planilhas */
@@ -1509,7 +1640,7 @@ header.scrolled .nav {
     box-shadow: 0 0 0 6px #FFF0DC;
 }
 
-.step h4 {
+.step h3 {
     font-size: 16px;
     font-weight: 700;
     margin-bottom: 8px;
@@ -1657,7 +1788,7 @@ header.scrolled .nav {
     letter-spacing: .05em;
 }
 
-.port-info h4,
+.port-info h3,
 .port-title {
     display: block;
     font-family: var(--font);
@@ -1696,7 +1827,7 @@ header.scrolled .nav {
 }
 
 /* =========================================================
-       SEÇÃO "SOBRE MIM"
+       SEÇÃO "QUEM ESTÁ POR TRÁS"
        ========================================================= */
 .about-grid {
     display: grid;
@@ -1813,6 +1944,10 @@ header.scrolled .nav {
     border-radius: 100px;
     color: var(--slate);
     transition: border-color .25s, color .25s, transform .25s var(--ease);
+}
+
+.about-tags+.text-link {
+    margin-top: 26px;
 }
 
 .about-tags span:hover {
@@ -1982,7 +2117,7 @@ footer {
     font-size: 14.5px;
 }
 
-.foot-col h5 {
+.foot-col h2 {
     font-family: var(--font-label);
     font-weight: 400;
     font-size: 10.5px;
@@ -2103,6 +2238,13 @@ footer {
     }
 }
 
+/* espaço no fim da página para o botão não cobrir o texto do rodapé */
+@media (max-width:860px) {
+    .foot-bottom {
+        padding-bottom: 72px;
+    }
+}
+
 .float-wa svg {
     width: 27px;
     height: 27px;
@@ -2128,6 +2270,11 @@ footer {
     justify-content: center;
     flex-direction: column;
     transition: opacity .55s var(--ease), visibility .55s;
+}
+
+/* sem JavaScript ninguém esconderia esta tela, então ela nem aparece */
+html:not(.js) #preloader {
+    display: none;
 }
 
 #preloader.hide {
@@ -2311,6 +2458,293 @@ footer {
 }
 
 /* =========================================================
+       PÁGINAS INTERNAS (sobre, privacidade e 404)
+       Reaproveitam o céu e o planeta do hero em uma faixa menor.
+       ========================================================= */
+.page-hero {
+    padding: 150px 0 150px;
+    background: linear-gradient(180deg, #050B28 0%, var(--night) 40%, #0A2270 100%);
+    color: #fff;
+    overflow: hidden;
+}
+
+.page-hero .wrap {
+    position: relative;
+}
+
+.page-hero .planet {
+    top: calc(100% - 76px);
+}
+
+.page-hero h1 {
+    font-size: clamp(34px, 4.8vw, 58px);
+    font-weight: 800;
+    letter-spacing: -.028em;
+    line-height: 1.08;
+    margin-bottom: 18px;
+    text-wrap: balance;
+}
+
+.page-hero .lead {
+    font-size: 18px;
+    line-height: 1.65;
+    color: #D3DEF8;
+    max-width: 620px;
+}
+
+.page-hero-sm {
+    padding: 140px 0 64px;
+}
+
+.page-404 {
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: 110px 0 140px;
+}
+
+.page-404 img {
+    width: 190px;
+    margin: 0 auto 22px;
+}
+
+.page-404 .lead {
+    margin: 0 auto 30px;
+}
+
+.page-404 .hero-actions {
+    justify-content: center;
+    margin-bottom: 0;
+}
+
+@media (max-width:560px) {
+    .page-hero {
+        padding: 118px 0 116px;
+    }
+
+    .page-hero-sm {
+        padding: 112px 0 48px;
+    }
+
+    .page-hero .lead {
+        font-size: 16.5px;
+    }
+}
+
+/* texto corrido */
+.prose h2 {
+    font-size: clamp(26px, 3.2vw, 38px);
+    font-weight: 800;
+    letter-spacing: -.03em;
+    line-height: 1.15;
+    margin-bottom: 18px;
+    text-wrap: balance;
+}
+
+.prose p {
+    font-size: 16.5px;
+    line-height: 1.75;
+    color: var(--slate);
+    margin-bottom: 18px;
+    text-wrap: pretty;
+}
+
+.prose p a,
+.prose li a,
+.commit li a {
+    color: var(--blue);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+/* página de documento (política de privacidade) */
+.prose-doc>* {
+    max-width: 740px;
+}
+
+.prose-doc h2 {
+    font-size: 24px;
+    margin: 42px 0 12px;
+}
+
+.prose-doc h3 {
+    font-size: 17px;
+    margin: 22px 0 6px;
+}
+
+.prose-doc ul {
+    list-style: disc;
+    padding-left: 22px;
+    color: var(--slate);
+    line-height: 1.75;
+    font-size: 16.5px;
+}
+
+.prose-doc .updated {
+    font-size: 14px;
+    margin-bottom: 0;
+}
+
+/* duas colunas: texto e apoio */
+.split {
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    gap: 64px;
+    align-items: center;
+}
+
+.split-top {
+    align-items: start;
+}
+
+.split-orbi {
+    width: min(420px, 100%);
+    margin: 0 auto;
+}
+
+/* cartões do significado do nome */
+.name-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.info-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 28px 24px;
+}
+
+.info-card dt {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    margin-bottom: 10px;
+}
+
+.info-card dd {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--slate);
+}
+
+/* missão, visão e valores, sobre o fundo escuro dos diferenciais */
+.mv-grid,
+.values {
+    position: relative;
+    display: grid;
+    gap: 18px;
+}
+
+.mv-grid {
+    grid-template-columns: 1fr 1fr;
+    margin-bottom: 44px;
+}
+
+.mv-card {
+    background: #0B1645;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-radius: 18px;
+    padding: 28px 26px;
+}
+
+.mv-card h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--nova);
+    margin-bottom: 10px;
+}
+
+.mv-card p {
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.values {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px;
+}
+
+.values h3 {
+    font-size: 16.5px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.values p {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: #B9C8EC;
+}
+
+/* compromisso com o cliente */
+.commit {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 32px 28px;
+}
+
+.commit h2 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    margin-bottom: 18px;
+}
+
+.commit li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 12px;
+    font-size: 15.5px;
+    line-height: 1.6;
+    color: var(--slate);
+    padding: 9px 0;
+}
+
+.commit li svg {
+    width: 20px;
+    height: 20px;
+    margin-top: 3px;
+    color: var(--blue);
+}
+
+/* chamada final sem o Orbi */
+.cta-short {
+    padding-bottom: 150px;
+}
+
+@media (max-width:860px) {
+    .split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .split-orbi {
+        max-width: 300px;
+    }
+
+    .name-grid,
+    .mv-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .values {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width:480px) {
+    .values {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+}
+
+/* =========================================================
        MOVIMENTO REDUZIDO
        Respeita quem desativou animações no sistema operacional:
        tudo aparece direto, sem movimento. Fica no final do
@@ -2343,6 +2777,11 @@ footer {
 
     .loader-bar-fill {
         width: 70%;
+    }
+
+    /* já está tudo parado, o botão de pausa não tem função */
+    .motion-toggle {
+        display: none;
     }
 
     /* faixa parada: mostra só a primeira lista */

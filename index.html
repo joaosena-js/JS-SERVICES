@@ -4,19 +4,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nova Orbe | Planilhas, Apresentações, Documentos e Materiais Gráficos</title>
+  <title>Nova Orbe | Planilhas, documentos e apresentações sob medida</title>
   <meta name="description"
-    content="A Nova Orbe cria planilhas, apresentações, documentos e materiais gráficos profissionais para estudantes, autônomos e pequenos negócios. Orçamento pelo WhatsApp.">
+    content="Planilhas, apresentações, documentos e materiais gráficos sob medida para estudantes, autônomos e pequenos negócios. Peça seu orçamento pelo WhatsApp.">
+  <link rel="canonical" href="https://novaorbe.vercel.app/">
   <meta name="theme-color" content="#070F33">
 
   <!-- Texto que aparece quando o link do site é compartilhado (WhatsApp, LinkedIn etc.) -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Nova Orbe | Planilhas, Apresentações, Documentos e Materiais Gráficos">
+  <meta property="og:title" content="Nova Orbe | Planilhas, documentos e apresentações sob medida">
   <meta property="og:description"
     content="Da bagunça para um mundo novo. Planilhas, documentos e apresentações sob medida, com orçamento pelo WhatsApp.">
   <meta property="og:site_name" content="Nova Orbe">
-  <!-- Se o endereço do site mudar, troque também nas duas linhas abaixo -->
+  <!-- Se o endereço do site mudar, veja no README.md onde trocar -->
   <meta property="og:url" content="https://novaorbe.vercel.app/">
   <meta property="og:image" content="https://novaorbe.vercel.app/img/marca/compartilhar.jpg">
   <meta property="og:image:width" content="1200">
@@ -29,66 +30,52 @@
   <link rel="apple-touch-icon" href="img/marca/apple-touch-icon.png">
 
   <!-- Marca que o JavaScript está ativo. As animações de entrada só escondem
-       o conteúdo quando essa classe existe, então sem JS o site continua legível. -->
+       o conteúdo quando essa classe existe, então sem JS o site continua legível.
+       Se alterar este script, atualize o código "sha256-" no vercel.json (ver README.md). -->
   <script>document.documentElement.classList.add('js');</script>
 
-  <!-- Pré-conexão com o Google Fonts: acelera o carregamento das fontes abaixo -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@500;600;700;800&display=swap"
-    rel="stylesheet">
+  <!-- Fontes e ícones ficam no próprio site: carregam mais rápido e o visitante
+       não faz nenhum pedido a servidores de terceiros. -->
+  <link rel="preload" href="fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
-  <script src="https://unpkg.com/lucide@0.525.0/dist/umd/lucide.min.js" defer></script>
   <script src="js/script.js" defer></script>
+
+  <!-- Dados da marca para os buscadores (schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Nova Orbe",
+    "url": "https://novaorbe.vercel.app/",
+    "logo": "https://novaorbe.vercel.app/img/marca/apple-touch-icon.png",
+    "description": "Planilhas, apresentações, documentos e materiais gráficos sob medida para estudantes, autônomos e pequenos negócios. Peça seu orçamento pelo WhatsApp.",
+    "email": "novaorbe.digital@outlook.com",
+    "telephone": "+55 92 98152-5939",
+    "founder": {
+      "@type": "Person",
+      "name": "João Sena"
+    },
+    "sameAs": [
+      "https://www.instagram.com/novaorbe.digital/"
+    ]
+  }
+  </script>
 </head>
 
 <body>
-
-  <!-- =========================================================
-       LOGO E ÍCONES DA NOVA ORBE
-       Desenhados uma vez aqui e reaproveitados com
-       <svg><use href="#nome"></use></svg>. O nome "NOVA ORBE" usa
-       a cor do texto de onde o logo está, por isso fica branco no
-       fundo escuro e azul-escuro no fundo claro.
-       ========================================================= -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <symbol id="logo-nova-orbe" viewBox="-104 -104 1189 208">
-      <path d="M-44 -89.8C-14 -78 20 -8 44 22V-89.8A100 100 0 0 1 44 89.8C14 78 -20 8 -44 -22V89.8A100 100 0 0 1 -44 -89.8Z" fill="#1F5BFF" />
-      <circle cx="15" cy="-74" r="17" fill="#FFB45C" />
-      <path fill="currentColor" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"
-        d="M156.25 40.50L146.13 40.50L146.13-40.50L156.67-40.50L238.04 28L238.15 28L238.15-40.50L248.27-40.50L248.27 40.50L237.72 40.50L156.36-28.58L156.25-28.58L156.25 40.50M328.82 42.19L307.57 42.19Q295.70 42.19 288.06 40.58Q280.41 38.97 276.11 34.65Q271.81 30.32 270.10 22.20Q268.39 14.08 268.39 1.05L268.39-1.05Q268.39-11.81 269.44-19.12Q270.50-26.42 273.08-31.01Q275.66-35.60 280.12-38.02Q284.58-40.45 291.33-41.32Q298.08-42.19 307.57-42.19L328.82-42.19Q338.31-42.19 345.06-41.32Q351.81-40.45 356.27-38.02Q360.72-35.60 363.31-31.01Q365.89-26.42 366.95-19.12Q368-11.81 368-1.05L368 1.05Q368 14.08 366.29 22.20Q364.57 30.32 360.28 34.65Q355.98 38.97 348.33 40.58Q340.69 42.19 328.82 42.19M307.57 33.43L328.82 33.43Q336.36 33.43 341.53 32.91Q346.70 32.38 349.94 30.64Q353.18 28.90 354.90 25.37Q356.61 21.83 357.24 15.93Q357.88 10.02 357.88 1.05L357.88-1.05Q357.88-10.34 357.24-16.35Q356.61-22.36 354.90-25.84Q353.18-29.32 349.94-30.93Q346.70-32.54 341.53-32.99Q336.36-33.43 328.82-33.43L307.57-33.43Q300.03-33.43 294.86-32.99Q289.69-32.54 286.45-30.93Q283.20-29.32 281.49-25.84Q279.78-22.36 279.14-16.35Q278.51-10.34 278.51-1.05L278.51 1.05Q278.51 10.02 279.14 15.93Q279.78 21.83 281.49 25.37Q283.20 28.90 286.45 30.64Q289.69 32.38 294.86 32.91Q300.03 33.43 307.57 33.43M438.74 40.50L425.24 40.50L381.58-40.50L393.18-40.50L431.99 33.33L470.80-40.50L482.25-40.50L438.74 40.50M504.42 40.50L492.61 40.50L539.86-40.50L553.36-40.50L600.61 40.50L588.79 40.50L578.67 21.94L514.54 21.94L504.42 40.50M546.61-33.75L519.61 13.50L573.61 13.50L546.61-33.75M708.34 42.19L687.08 42.19Q675.22 42.19 667.57 40.58Q659.93 38.97 655.63 34.65Q651.33 30.32 649.62 22.20Q647.90 14.08 647.90 1.05L647.90-1.05Q647.90-11.81 648.96-19.12Q650.01-26.42 652.60-31.01Q655.18-35.60 659.64-38.02Q664.09-40.45 670.84-41.32Q677.59-42.19 687.08-42.19L708.34-42.19Q717.83-42.19 724.58-41.32Q731.33-40.45 735.78-38.02Q740.24-35.60 742.83-31.01Q745.41-26.42 746.46-19.12Q747.52-11.81 747.52-1.05L747.52 1.05Q747.52 14.08 745.80 22.20Q744.09 30.32 739.79 34.65Q735.49 38.97 727.85 40.58Q720.20 42.19 708.34 42.19M687.08 33.43L708.34 33.43Q715.88 33.43 721.05 32.91Q726.21 32.38 729.46 30.64Q732.70 28.90 734.41 25.37Q736.13 21.83 736.76 15.93Q737.39 10.02 737.39 1.05L737.39-1.05Q737.39-10.34 736.76-16.35Q736.13-22.36 734.41-25.84Q732.70-29.32 729.46-30.93Q726.21-32.54 721.05-32.99Q715.88-33.43 708.34-33.43L687.08-33.43Q679.54-33.43 674.38-32.99Q669.21-32.54 665.96-30.93Q662.72-29.32 661.01-25.84Q659.29-22.36 658.66-16.35Q658.03-10.34 658.03-1.05L658.03 1.05Q658.03 10.02 658.66 15.93Q659.29 21.83 661.01 25.37Q662.72 28.90 665.96 30.64Q669.21 32.38 674.38 32.91Q679.54 33.43 687.08 33.43M767.84 40.50L767.84-40.50L822.06-40.50Q833.92-40.50 841.17-39.45Q848.42-38.39 852.17-35.81Q855.91-33.22 857.23-28.74Q858.55-24.26 858.55-17.40L858.55-15.29Q858.55-8.96 857.04-4.40Q855.54 0.16 851.27 2.98Q847 5.80 838.61 6.96L856.23 40.50L846.10 40.50L828.86 7.70Q827.80 7.75 826.67 7.75Q825.54 7.75 824.32 7.75L777.97 7.75L777.97 40.50L767.84 40.50M777.97-31.75L777.97-1L822.74-1Q831.76-1 836.95-1.61Q842.15-2.21 844.60-3.74Q847.05-5.27 847.74-8.07Q848.42-10.86 848.42-15.29L848.42-17.40Q848.42-22.41 847.47-25.31Q846.52-28.21 843.68-29.58Q840.83-30.96 835.19-31.35Q829.54-31.75 820.10-31.75L777.97-31.75M940.99 40.50L880.93 40.50L880.93-40.50L945.48-40.50Q954.65-40.50 960.53-38.79Q966.41-37.07 969.23-32.72Q972.06-28.37 972.06-20.41Q972.06-13.24 968.73-8.54Q965.41-3.85 958.56-3.37Q967.52-2.48 971.47 3.03Q975.43 8.54 975.43 16.88Q975.43 24.10 973.77 28.74Q972.11 33.38 968.21 35.94Q964.30 38.50 957.63 39.50Q950.96 40.50 940.99 40.50M891.06-32.06L891.06-6.75L938.25-6.75Q946.43-6.75 951.65-7.33Q956.87-7.91 959.40-10.76Q961.93-13.61 961.93-20.41Q961.93-25.73 960.43-28.21Q958.92-30.69 955.34-31.38Q951.75-32.06 945.48-32.06L891.06-32.06M891.06 1.69L891.06 32.06L940.99 32.06Q948.22 32.06 952.94 31.69Q957.66 31.32 960.37 29.90Q963.09 28.48 964.20 25.39Q965.31 22.31 965.31 16.88Q965.31 11.29 963.22 8.17Q961.14 5.06 957.42 3.69Q953.70 2.32 948.80 2Q943.89 1.69 938.25 1.69L891.06 1.69M1076.55 40.50L995.55 40.50L995.55-40.50L1075.07-40.50L1075.07-32.06L1005.67-32.06L1005.67-5.06L1072.17-5.06L1072.17 3.38L1005.67 3.38L1005.67 32.06L1076.55 32.06" />
-    </symbol>
-    <symbol id="icone-planilha" viewBox="0 0 48 48">
-      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="7" width="36" height="34" rx="5"/><path d="M6 17H42M6 28H42M18 17V41M30 17V28"/></g>
-      <circle cx="30" cy="34.5" r="3.6" fill="#FFB45C" />
-    </symbol>
-    <symbol id="icone-apresentacao" viewBox="0 0 48 48">
-      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="8" width="36" height="24" rx="5"/><path d="M24 32V37M16 42L24 37L32 42M15 25V21M24 25V16"/></g>
-      <circle cx="33" cy="20" r="3.6" fill="#FFB45C" />
-    </symbol>
-    <symbol id="icone-documento" viewBox="0 0 48 48">
-      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M28 6H14a5 5 0 0 0-5 5v26a5 5 0 0 0 5 5h20a5 5 0 0 0 5-5V17Z"/><path d="M28 6V17H39M17 25H31M17 33H24"/></g>
-      <circle cx="31" cy="33" r="3.6" fill="#FFB45C" />
-    </symbol>
-    <symbol id="icone-convite" viewBox="0 0 48 48">
-      <g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="11" width="36" height="27" rx="5"/><path d="M8 14L21 25.5a4.5 4.5 0 0 0 6 0L40 14"/></g>
-      <circle cx="24" cy="8" r="3.6" fill="#FFB45C" />
-    </symbol>
-  </svg>
 
   <!-- Link escondido que aparece ao navegar com a tecla Tab (acessibilidade) -->
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
   <!-- =========================================================
        TELA DE CARREGAMENTO
-       Some sozinha assim que a página carrega (ou, no máximo,
-       depois de 3s, veja a "trava de segurança" no script).
+       Some sozinha assim que a página fica pronta. Sem JavaScript,
+       nem aparece.
        O robô é o Orbi, mascote da Nova Orbe (img/marca/).
        ========================================================= -->
   <div id="preloader" aria-hidden="true">
     <img src="img/marca/orbi-loader.webp" alt="" class="loader-bot" width="320" height="285">
-    <div class="loader-brand"><svg class="logo"><use href="#logo-nova-orbe"></use></svg></div>
+    <div class="loader-brand"><svg class="logo"><use href="img/icones.svg#logo-nova-orbe"></use></svg></div>
     <div class="loader-text">carregando<span class="loader-dots">...</span></div>
     <div class="loader-bar">
       <div class="loader-bar-fill"></div>
@@ -104,19 +91,19 @@
     <div class="scroll-progress" aria-hidden="true"><span></span></div>
     <nav class="nav" aria-label="Menu principal">
       <a href="#top" class="brand" aria-label="Nova Orbe, voltar ao início">
-        <svg class="logo" aria-hidden="true"><use href="#logo-nova-orbe"></use></svg>
+        <svg class="logo" aria-hidden="true"><use href="img/icones.svg#logo-nova-orbe"></use></svg>
       </a>
       <div class="nav-links" id="navLinks">
         <a href="#servicos">Serviços</a>
         <a href="#como-funciona">Como funciona</a>
         <a href="#portfolio">Portfólio</a>
-        <a href="#sobre">Sobre</a>
+        <a href="sobre">Sobre</a>
       </div>
       <div class="nav-right">
-        <a href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
+        <a href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento."
           target="_blank" rel="noopener" class="btn btn-whats btn-sm">
-          <i data-lucide="message-circle"></i>
-          <span>Fale comigo</span>
+          <svg aria-hidden="true"><use href="img/icones.svg#message-circle"></use></svg>
+          <span>Fale conosco</span>
         </a>
         <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false"
           aria-controls="navLinks">
@@ -126,8 +113,7 @@
     </nav>
   </header>
 
-  <main id="top">
-    <span id="conteudo"></span>
+  <main id="conteudo" tabindex="-1">
 
     <!-- =========================================================
          SEÇÃO 1 — HERO (espaço, órbitas e o horizonte de um planeta)
@@ -157,18 +143,17 @@
             <span class="w">um</span> <span class="accent"><span class="w">mundo</span> <span
                 class="w">novo.</span></span>
           </h1>
-          <p class="lead">Transformo suas ideias em materiais profissionais: planilhas, apresentações, documentos e
+          <p class="lead">Transformamos suas ideias em materiais profissionais: planilhas, apresentações, documentos e
             materiais gráficos para estudantes, profissionais e pequenas empresas.</p>
           <div class="hero-actions">
-            <a href="#servicos" class="btn btn-primary"><i data-lucide="file-text"></i>Solicitar Orçamento</a>
-            <a href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
-              target="_blank" rel="noopener" class="btn btn-whats"><i data-lucide="message-circle"></i>Falar no
-              WhatsApp</a>
+            <a href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento."
+              target="_blank" rel="noopener" class="btn btn-primary"><svg aria-hidden="true"><use href="img/icones.svg#message-circle"></use></svg>Solicitar orçamento</a>
+            <a href="#servicos" class="btn btn-ghost">Conhecer os serviços</a>
           </div>
           <div class="hero-trust">
-            <span><i data-lucide="check-circle-2"></i>Arquivos editáveis</span>
-            <span><i data-lucide="check-circle-2"></i>Entrega organizada</span>
-            <span><i data-lucide="check-circle-2"></i>Atendimento rápido</span>
+            <span><svg aria-hidden="true"><use href="img/icones.svg#circle-check"></use></svg>Arquivos editáveis</span>
+            <span><svg aria-hidden="true"><use href="img/icones.svg#circle-check"></use></svg>Entrega organizada</span>
+            <span><svg aria-hidden="true"><use href="img/icones.svg#circle-check"></use></svg>Atendimento rápido</span>
           </div>
         </div>
 
@@ -193,8 +178,8 @@
          A lista aparece duas vezes para o loop não ter "buraco".
          Se trocar um item, troque nas duas listas.
          ========================================================= -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
+    <div class="marquee">
+      <div class="marquee-track" aria-hidden="true">
         <ul>
           <li>Controle Financeiro</li>
           <li>Formatação ABNT</li>
@@ -220,10 +205,15 @@
           <li>Seminários</li>
         </ul>
       </div>
+      <!-- Pausa todas as animações contínuas da página (acessibilidade) -->
+      <button type="button" class="motion-toggle" id="motionToggle" aria-pressed="false" aria-label="Pausar animações da página" title="Pausar animações da página">
+        <svg class="when-on" aria-hidden="true"><use href="img/icones.svg#pause"></use></svg>
+        <svg class="when-off" aria-hidden="true"><use href="img/icones.svg#play"></use></svg>
+      </button>
     </div>
 
     <!-- =========================================================
-         SEÇÃO 2 — PROBLEMAS QUE RESOLVO
+         SEÇÃO 2 — PROBLEMAS QUE RESOLVEMOS
          ========================================================= -->
     <section class="problems section-pad" id="problemas">
       <div class="wrap">
@@ -235,31 +225,31 @@
         </div>
         <div class="problem-grid reveal-stagger">
           <div class="problem-card">
-            <div class="problem-icon"><i data-lucide="grid-2x2-x"></i></div>
+            <div class="problem-icon"><svg aria-hidden="true"><use href="img/icones.svg#grid-2x2-x"></use></svg></div>
             <p>Planilhas difíceis de usar</p>
           </div>
           <div class="problem-card">
-            <div class="problem-icon"><i data-lucide="file-warning"></i></div>
+            <div class="problem-icon"><svg aria-hidden="true"><use href="img/icones.svg#file-warning"></use></svg></div>
             <p>Documentos sem padrão profissional</p>
           </div>
           <div class="problem-card">
-            <div class="problem-icon"><i data-lucide="monitor-x"></i></div>
+            <div class="problem-icon"><svg aria-hidden="true"><use href="img/icones.svg#monitor-x"></use></svg></div>
             <p>Apresentações sem impacto</p>
           </div>
           <div class="problem-card">
-            <div class="problem-icon"><i data-lucide="wallet"></i></div>
+            <div class="problem-icon"><svg aria-hidden="true"><use href="img/icones.svg#wallet"></use></svg></div>
             <p>Falta de organização financeira</p>
           </div>
           <div class="problem-card">
-            <div class="problem-icon"><i data-lucide="hourglass"></i></div>
+            <div class="problem-icon"><svg aria-hidden="true"><use href="img/icones.svg#hourglass"></use></svg></div>
             <p>Processos manuais demorados</p>
           </div>
           <div class="problem-card">
-            <div class="problem-icon"><i data-lucide="folder-x"></i></div>
+            <div class="problem-icon"><svg aria-hidden="true"><use href="img/icones.svg#folder-x"></use></svg></div>
             <p>Arquivos digitais desorganizados</p>
           </div>
         </div>
-        <p class="problems-close reveal">Eu transformo desorganização em <span class="g">clareza, produtividade e
+        <p class="problems-close reveal">Transformamos desorganização em <span class="g">clareza, produtividade e
             resultados.</span></p>
       </div>
     </section>
@@ -273,55 +263,63 @@
     <section class="section-pad" id="servicos">
       <div class="wrap">
         <div class="head reveal">
-          <span class="kicker"><b>02</b>O que eu faço</span>
+          <span class="kicker"><b>02</b>O que fazemos</span>
           <h2>Serviços</h2>
           <p>Cada entrega é pensada para o seu contexto, do trabalho acadêmico ao relatório executivo.</p>
         </div>
         <div class="service-grid reveal-stagger">
           <div class="service-card spot s1">
-            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-planilha"></use></svg></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="img/icones.svg#icone-planilha"></use></svg></div>
             <h3>Planilhas</h3>
             <ul>
-              <li><i data-lucide="dot"></i>Controle Financeiro</li>
-              <li><i data-lucide="dot"></i>Fluxo de Caixa</li>
-              <li><i data-lucide="dot"></i>Controle de Estoque</li>
-              <li><i data-lucide="dot"></i>Controle de Vendas</li>
-              <li><i data-lucide="dot"></i>Automatizações Simples</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Controle Financeiro</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Fluxo de Caixa</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Controle de Estoque</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Controle de Vendas</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Automações Simples</li>
             </ul>
+            <a class="service-link" href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento%20de%20uma%20planilha."
+              target="_blank" rel="noopener">Pedir planilha<svg aria-hidden="true"><use href="img/icones.svg#arrow-right"></use></svg></a>
           </div>
           <div class="service-card spot s2">
-            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-apresentacao"></use></svg></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="img/icones.svg#icone-apresentacao"></use></svg></div>
             <h3>Apresentações</h3>
             <ul>
-              <li><i data-lucide="dot"></i>TCC</li>
-              <li><i data-lucide="dot"></i>Seminários</li>
-              <li><i data-lucide="dot"></i>Cursos</li>
-              <li><i data-lucide="dot"></i>Apresentações Corporativas</li>
-              <li><i data-lucide="dot"></i>Relatórios Executivos</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>TCC</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Seminários</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Cursos</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Apresentações Corporativas</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Relatórios Executivos</li>
             </ul>
+            <a class="service-link" href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento%20de%20uma%20apresenta%C3%A7%C3%A3o."
+              target="_blank" rel="noopener">Pedir apresentação<svg aria-hidden="true"><use href="img/icones.svg#arrow-right"></use></svg></a>
           </div>
           <div class="service-card spot s3">
-            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-documento"></use></svg></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="img/icones.svg#icone-documento"></use></svg></div>
             <h3>Documentos</h3>
             <ul>
-              <li><i data-lucide="dot"></i>Trabalhos Acadêmicos</li>
-              <li><i data-lucide="dot"></i>Formatação ABNT</li>
-              <li><i data-lucide="dot"></i>Currículos</li>
-              <li><i data-lucide="dot"></i>Relatórios</li>
-              <li><i data-lucide="dot"></i>Manuais</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Trabalhos Acadêmicos</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Formatação ABNT</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Currículos</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Relatórios</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Manuais</li>
             </ul>
+            <a class="service-link" href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento%20de%20um%20documento."
+              target="_blank" rel="noopener">Pedir documento<svg aria-hidden="true"><use href="img/icones.svg#arrow-right"></use></svg></a>
           </div>
           <div class="service-card spot s4">
-            <div class="service-icon"><svg aria-hidden="true"><use href="#icone-convite"></use></svg></div>
+            <div class="service-icon"><svg aria-hidden="true"><use href="img/icones.svg#icone-convite"></use></svg></div>
             <h3>Materiais Gráficos</h3>
             <ul>
-              <li><i data-lucide="dot"></i>Convites</li>
-              <li><i data-lucide="dot"></i>Portfólios</li>
-              <li><i data-lucide="dot"></i>Folders</li>
-              <li><i data-lucide="dot"></i>Cartilhas</li>
-              <li><i data-lucide="dot"></i>Catálogos</li>
-              <li><i data-lucide="dot"></i>Materiais Informativos</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Convites</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Portfólios</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Folders</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Cartilhas</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Catálogos</li>
+              <li><svg aria-hidden="true"><use href="img/icones.svg#dot"></use></svg>Materiais Informativos</li>
             </ul>
+            <a class="service-link" href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento%20de%20um%20material%20gr%C3%A1fico."
+              target="_blank" rel="noopener">Pedir material gráfico<svg aria-hidden="true"><use href="img/icones.svg#arrow-right"></use></svg></a>
           </div>
         </div>
       </div>
@@ -334,32 +332,32 @@
       <div class="wrap">
         <div class="head reveal">
           <span class="kicker"><b>03</b>Diferenciais</span>
-          <h2>Por que me escolher?</h2>
+          <h2>Por que escolher a Nova Orbe?</h2>
           <p>Um processo direto, pensado para quem precisa de resultado sem complicação.</p>
         </div>
         <div class="diff-grid reveal-stagger">
-          <div class="diff-card spot"><i data-lucide="zap"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#zap"></use></svg>
             <p>Atendimento rápido</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="file-edit"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#file-pen"></use></svg>
             <p>Arquivos editáveis</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="sliders-horizontal"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#sliders-horizontal"></use></svg>
             <p>Personalização completa</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="sparkles"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#sparkles"></use></svg>
             <p>Visual profissional</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="message-square"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#message-square"></use></svg>
             <p>Comunicação direta</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="package-check"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#package-check"></use></svg>
             <p>Entrega organizada</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="life-buoy"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#life-buoy"></use></svg>
             <p>Suporte pós-entrega</p>
           </div>
-          <div class="diff-card spot"><i data-lucide="tag"></i>
+          <div class="diff-card spot"><svg aria-hidden="true"><use href="img/icones.svg#tag"></use></svg>
             <p>Preços acessíveis</p>
           </div>
         </div>
@@ -383,27 +381,27 @@
           <div class="steps-grid">
             <div class="step">
               <div class="step-num">1</div>
-              <h4>Você envia sua necessidade</h4>
+              <h3>Você envia sua necessidade</h3>
               <p>Conta o que precisa pelo WhatsApp, sem burocracia.</p>
             </div>
             <div class="step">
               <div class="step-num">2</div>
-              <h4>Analiso o projeto</h4>
-              <p>Avalio o escopo e o formato ideal para o seu caso.</p>
+              <h3>Analisamos o projeto</h3>
+              <p>Avaliamos o escopo e o formato ideal para o seu caso.</p>
             </div>
             <div class="step">
               <div class="step-num">3</div>
-              <h4>Envio orçamento</h4>
+              <h3>Enviamos o orçamento</h3>
               <p>Valor e prazo claros, antes de começar.</p>
             </div>
             <div class="step">
               <div class="step-num">4</div>
-              <h4>Desenvolvo o material</h4>
+              <h3>Desenvolvemos o material</h3>
               <p>Produção com acompanhamento durante o processo.</p>
             </div>
             <div class="step">
               <div class="step-num">5</div>
-              <h4>Você recebe o arquivo final</h4>
+              <h3>Você recebe o arquivo final</h3>
               <p>Pronto para usar, editável e organizado.</p>
             </div>
           </div>
@@ -423,15 +421,15 @@
          Projeto SEM detalhes (só o mockup colorido): use um
          <div class="port-card"> como os três últimos abaixo, e troque
            1) a cor do gradiente em "style" do .port-thumb
-           2) o ícone em data-lucide="..." (nomes em lucide.dev/icons)
-           3) o texto de <span class="tag"> (categoria) e <h4> (título)
+           2) o ícone em img/icones.svg#nome (lista no próprio arquivo)
+           3) o texto de <span class="tag"> (categoria) e <h3> (título)
          ========================================================= -->
     <section class="section-pad problems" id="portfolio">
       <div class="wrap">
         <div class="head reveal">
           <span class="kicker"><b>05</b>Trabalhos</span>
           <h2>Alguns projetos</h2>
-          <p>Uma amostra dos formatos que já produzi, cada um adaptado ao pedido do cliente.</p>
+          <p>Uma amostra dos formatos com que trabalhamos, cada um adaptado à necessidade de quem pede.</p>
         </div>
         <div class="port-grid reveal-stagger">
 
@@ -440,9 +438,9 @@
             data-description="Planilha desenvolvida para controle financeiro completo, incluindo receitas, despesas, indicadores e relatórios automáticos."
             data-tools="Excel, Google Sheets, Dashboard">
             <span class="port-thumb">
-              <img src="img/projetos/planilha.webp" alt="Print da planilha Controle Financeiro 2026" loading="lazy"
-                decoding="async" width="1600" height="858">
-              <span class="port-view"><i data-lucide="maximize-2"></i>Ver projeto</span>
+              <img src="img/projetos/planilha.webp" alt="Planilha Controle Financeiro 2026 com totais do mês e tabelas de despesas fixas, assinaturas e compras parceladas" loading="lazy"
+                decoding="async" width="1240" height="548" style="object-position:left top">
+              <span class="port-view"><svg aria-hidden="true"><use href="img/icones.svg#maximize-2"></use></svg>Ver projeto</span>
             </span>
             <span class="port-info">
               <span class="tag">Planilha</span>
@@ -450,17 +448,17 @@
             </span>
           </button>
 
-          <button type="button" class="port-card is-open" data-title="Leitor Json"
+          <button type="button" class="port-card is-open" data-title="Leitor de JSON"
             data-image="img/projetos/leitor-json.webp"
             data-description="Aplicação para leitura e análise de arquivos JSON, com interface intuitiva e recursos de filtragem e busca."
             data-tools="JavaScript, HTML, CSS">
             <span class="port-thumb">
-              <img src="img/projetos/leitor-json.webp" alt="Print do leitor Json" loading="lazy" decoding="async"
+              <img src="img/projetos/leitor-json.webp" alt="Tela do leitor de JSON com resumo dos arquivos lidos, busca e tabela de registros" loading="lazy" decoding="async"
                 width="1600" height="908">
-              <span class="port-view"><i data-lucide="maximize-2"></i>Ver projeto</span>
+              <span class="port-view"><svg aria-hidden="true"><use href="img/icones.svg#maximize-2"></use></svg>Ver projeto</span>
             </span>
             <span class="port-info"><span class="tag">Aplicação</span>
-              <span class="port-title">Leitor Json</span>
+              <span class="port-title">Leitor de JSON</span>
             </span>
           </button>
 
@@ -469,9 +467,9 @@
             data-description="Aplicação web que permite sortear itens de uma lista personalizada, com opções de configuração e resultados aleatórios."
             data-tools="JavaScript, HTML, CSS">
             <span class="port-thumb">
-              <img src="img/projetos/sorteador.webp" alt="Print do sorteador personalizado" loading="lazy"
+              <img src="img/projetos/sorteador.webp" alt="Tela do sorteador com o número sorteado em destaque e a lista de números anteriores" loading="lazy"
                 decoding="async" width="1600" height="901">
-              <span class="port-view"><i data-lucide="maximize-2"></i>Ver projeto</span>
+              <span class="port-view"><svg aria-hidden="true"><use href="img/icones.svg#maximize-2"></use></svg>Ver projeto</span>
             </span>
             <span class="port-info"><span class="tag">Aplicação</span>
               <span class="port-title">Sorteador personalizado</span>
@@ -481,10 +479,10 @@
           <div class="port-card">
             <div class="port-thumb" style="background:linear-gradient(135deg,var(--night),var(--blue-deep))">
               <div class="mock-lines"><i style="width:50%"></i><i style="width:65%"></i><i style="width:35%"></i></div>
-              <i data-lucide="briefcase"></i>
+              <svg aria-hidden="true"><use href="img/icones.svg#briefcase"></use></svg>
             </div>
             <div class="port-info"><span class="tag">Design</span>
-              <h4>Portfólio Profissional</h4>
+              <h3>Portfólio Profissional</h3>
             </div>
           </div>
 
@@ -492,20 +490,20 @@
             <div class="port-thumb" style="background:linear-gradient(135deg,var(--blue-deep),var(--blue))">
               <div class="mock-lines"><i style="width:70%"></i><i style="width:55%"></i><i style="width:60%"></i><i
                   style="width:40%"></i></div>
-              <i data-lucide="book-open"></i>
+              <svg aria-hidden="true"><use href="img/icones.svg#book-open"></use></svg>
             </div>
             <div class="port-info"><span class="tag">Documento</span>
-              <h4>Manual de Procedimentos</h4>
+              <h3>Manual de Procedimentos</h3>
             </div>
           </div>
 
           <div class="port-card">
             <div class="port-thumb" style="background:linear-gradient(135deg,var(--blue),#5B9BFF)">
               <div class="mock-lines"><i style="width:60%"></i><i style="width:45%"></i><i style="width:68%"></i></div>
-              <i data-lucide="layout-template"></i>
+              <svg aria-hidden="true"><use href="img/icones.svg#layout-template"></use></svg>
             </div>
             <div class="port-info"><span class="tag">Design</span>
-              <h4>Folder Institucional</h4>
+              <h3>Folder Institucional</h3>
             </div>
           </div>
 
@@ -514,30 +512,30 @@
     </section>
 
     <!-- =========================================================
-         SEÇÃO 7 — SOBRE MIM
+         SEÇÃO 7 — QUEM ESTÁ POR TRÁS (a história da marca fica em sobre.html)
          ========================================================= -->
     <section class="section-pad" id="sobre">
       <div class="wrap about-grid">
         <div class="about-photo-wrap reveal">
           <div class="about-photo">
-            <img src="img/joao-sena.webp" alt="Foto de João Sena" loading="lazy" decoding="async" width="820"
+            <img src="img/joao-sena.webp" alt="João Sena sorrindo, de moletom preto" loading="lazy" decoding="async" width="820"
               height="1213">
-            <div class="about-badge"><i data-lucide="graduation-cap"></i><span>Análise e Desenvolvimento de
+            <div class="about-badge"><svg aria-hidden="true"><use href="img/icones.svg#graduation-cap"></use></svg><span>Análise e Desenvolvimento de
                 Sistemas</span></div>
           </div>
         </div>
         <div class="about-text reveal">
           <span class="kicker"><b>06</b>Quem está por trás</span>
           <h2>João Sena</h2>
-          <p>Me chamo João e sou o criador da Nova Orbe. Tenho formação Técnica em Informática para Internet e sou estudante de Análise e
-            Desenvolvimento de Sistemas. Meu trabalho é transformar informações em materiais organizados, profissionais
-            e fáceis de utilizar.</p>
+          <p>João é o criador da Nova Orbe. Tem formação técnica em Informática para Internet e estuda Análise e
+            Desenvolvimento de Sistemas. Está à frente da marca e dos projetos.</p>
           <div class="about-tags">
             <span>Técnico em Informática para Internet</span>
             <span>Universitário</span>
             <span>Criador de soluções digitais</span>
             <span>Apaixonado por tecnologia</span>
           </div>
+          <a class="text-link" href="sobre">Conheça a Nova Orbe<svg aria-hidden="true"><use href="img/icones.svg#arrow-right"></use></svg></a>
         </div>
       </div>
     </section>
@@ -545,21 +543,20 @@
     <!-- =========================================================
          SEÇÃO 8 — CHAMADA FINAL (CTA)
          ========================================================= -->
-    <section class="testi section-pad" id="depoimentos">
+    <section class="testi section-pad" id="contato">
       <div class="wrap">
         <div class="cta-final reveal">
           <span class="stars" aria-hidden="true"></span>
           <span class="planet" aria-hidden="true"></span>
           <h2>Vamos tirar seu projeto do papel?</h2>
           <p>Entre em contato e receba um orçamento personalizado.</p>
-          <a href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
+          <a href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento."
             target="_blank" rel="noopener" class="btn btn-whats">
-            <i data-lucide="message-circle"></i>Fale comigo</a>
+            <svg aria-hidden="true"><use href="img/icones.svg#message-circle"></use></svg>Fale conosco</a>
           <!-- E-mail e Instagram da página. Se mudarem, troque também no rodapé -->
           <div class="cta-links">
-            <a href="mailto:novaorbe.digital@outlook.com"><i data-lucide="mail"></i>novaorbe.digital@outlook.com</a>
-            <a href="https://www.instagram.com/novaorbe.digital/" target="_blank" rel="noopener"><i
-                data-lucide="instagram"></i>@novaorbe.digital</a>
+            <a href="mailto:novaorbe.digital@outlook.com"><svg aria-hidden="true"><use href="img/icones.svg#mail"></use></svg>novaorbe.digital@outlook.com</a>
+            <a href="https://www.instagram.com/novaorbe.digital/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg>@novaorbe.digital</a>
           </div>
           <img class="cta-orbi" src="img/marca/orbi-comemorando.webp" alt="" loading="lazy" decoding="async" width="800"
             height="604">
@@ -576,29 +573,28 @@
     <div class="wrap">
       <div class="foot-grid">
         <div>
-          <div class="foot-brand"><svg class="logo" role="img" aria-label="Nova Orbe"><use href="#logo-nova-orbe"></use></svg></div>
+          <div class="foot-brand"><svg class="logo" role="img" aria-label="Nova Orbe"><use href="img/icones.svg#logo-nova-orbe"></use></svg></div>
           <p class="foot-about">Planilhas, apresentações, documentos e materiais gráficos que organizam suas
             ideias com clareza e profissionalismo.</p>
           <div class="foot-social">
-            <a href="https://www.instagram.com/novaorbe.digital/" target="_blank" rel="noopener" aria-label="Instagram"><i
-                data-lucide="instagram"></i></a>
-            <a href="https://www.linkedin.com/in/joaosenajs" target="_blank" rel="noopener" aria-label="LinkedIn"><i
-                data-lucide="linkedin"></i></a>
-            <a href="https://github.com/joaosena-js" target="_blank" rel="noopener" aria-label="GitHub"><i
-                data-lucide="github"></i></a>
+            <a href="https://www.instagram.com/novaorbe.digital/" target="_blank" rel="noopener" aria-label="Instagram da Nova Orbe"><svg aria-hidden="true"><use href="img/icones.svg#instagram"></use></svg></a>
+            <a href="https://www.linkedin.com/in/joaosenajs" target="_blank" rel="noopener" aria-label="LinkedIn de João Sena"><svg aria-hidden="true"><use href="img/icones.svg#linkedin"></use></svg></a>
+            <a href="https://github.com/joaosena-js" target="_blank" rel="noopener" aria-label="GitHub de João Sena"><svg aria-hidden="true"><use href="img/icones.svg#github"></use></svg></a>
           </div>
         </div>
         <div class="foot-col">
-          <h5>Contato</h5>
+          <h2>Contato</h2>
           <a href="https://wa.me/5592981525939" target="_blank" rel="noopener">(92) 98152-5939</a>
           <a href="mailto:novaorbe.digital@outlook.com">novaorbe.digital@outlook.com</a>
           <a href="https://www.instagram.com/novaorbe.digital/" target="_blank" rel="noopener">@novaorbe.digital</a>
         </div>
         <div class="foot-col">
-          <h5>Navegação</h5>
+          <h2>Navegação</h2>
           <a href="#servicos">Serviços</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#portfolio">Portfólio</a>
+          <a href="sobre">Sobre a Nova Orbe</a>
+          <a href="privacidade">Política de Privacidade</a>
         </div>
       </div>
       <div class="foot-bottom">
@@ -608,11 +604,13 @@
     </div>
   </footer>
 
-  <!-- Botão flutuante de WhatsApp, sempre visível no canto da tela -->
-  <a href="https://wa.me/5592981525939?text=Ol%C3%A1%2C%20Jo%C3%A3o%21%20Vim%20pelo%20site%20e%20quero%20um%20or%C3%A7amento."
-    target="_blank" rel="noopener" class="float-wa" aria-label="Fale comigo pelo WhatsApp">
-    <i data-lucide="message-circle"></i>
-  </a>
+  <!-- Botão flutuante de WhatsApp: aparece depois que o visitante passa da primeira tela -->
+  <aside aria-label="Contato rápido">
+    <a href="https://wa.me/5592981525939?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Nova%20Orbe%20e%20quero%20um%20or%C3%A7amento."
+      target="_blank" rel="noopener" class="float-wa" aria-label="Fale conosco pelo WhatsApp">
+      <svg aria-hidden="true"><use href="img/icones.svg#message-circle"></use></svg>
+    </a>
+  </aside>
 
   <!-- =========================================================
        JANELA (MODAL) DO PORTFÓLIO
@@ -622,7 +620,7 @@
   <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-content">
       <button type="button" class="modal-close" aria-label="Fechar">
-        <i data-lucide="x"></i>
+        <svg aria-hidden="true"><use href="img/icones.svg#x"></use></svg>
       </button>
       <div id="modalMedia" class="modal-media"></div>
       <div class="modal-body">

@@ -8,25 +8,11 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 // ---------------------------------------------------------
-// ÍCONES (Lucide)
-// Desenha todos os <i data-lucide="..."> da página. Se o
-// CDN do Lucide falhar por algum motivo (sem internet, CDN
-// fora do ar), isso não trava o resto do site graças ao
-// try/catch abaixo.
-// ---------------------------------------------------------
-try {
-    if (typeof lucide !== 'undefined') lucide.createIcons();
-} catch (e) {
-    console.warn('Não foi possível carregar os ícones (lucide):', e);
-}
-
-// ---------------------------------------------------------
 // TELA DE CARREGAMENTO (preloader)
-// Esconde a tela do Orbi assim que a página carrega, com um
+// Esconde a tela do Orbi assim que o HTML, o CSS e os scripts estão
+// prontos (as imagens terminam de chegar com o site já visível), com um
 // tempo mínimo de exibição (para não "piscar" em conexões
-// muito rápidas) e uma trava de segurança: mesmo que algum
-// recurso externo nunca termine de carregar, a tela some
-// sozinha depois de 3 segundos.
+// muito rápidas). Só existe na página inicial.
 // ---------------------------------------------------------
 function hidePreloader() {
     const pre = document.getElementById('preloader');
@@ -36,16 +22,13 @@ function hidePreloader() {
 }
 
 const MIN_LOADER_TIME = 600; // tempo mínimo (ms) que a tela fica visível
-const loaderStart = performance.now();
 
 function runHideWithMinTime() {
-    const wait = Math.max(0, MIN_LOADER_TIME - (performance.now() - loaderStart));
+    const wait = Math.max(0, MIN_LOADER_TIME - performance.now()); // performance.now(): ms desde o início da navegação
     setTimeout(hidePreloader, wait);
 }
 
-if (document.readyState === 'complete') runHideWithMinTime();
-else window.addEventListener('load', runHideWithMinTime);
-setTimeout(hidePreloader, 3000); // trava de segurança
+runHideWithMinTime(); // este script é "defer": aqui o HTML já foi lido por completo
 
 // ---------------------------------------------------------
 // ANIMAÇÃO DE ENTRADA AO ROLAR (scroll reveal)
@@ -89,7 +72,8 @@ function onScroll() {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     header.classList.toggle('scrolled', y > 20);
     if (progressBar) progressBar.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
-    if (floatWa && hero) floatWa.classList.toggle('visible', y > hero.offsetHeight * .6);
+    // nas páginas sem hero, aparece logo depois do começo da rolagem
+    if (floatWa) floatWa.classList.toggle('visible', y > (hero ? hero.offsetHeight * .6 : 240));
     scrollTicking = false;
 }
 
@@ -114,7 +98,9 @@ if ('IntersectionObserver' in window) {
         });
     }, { rootMargin: '-45% 0px -50% 0px' });
     navLinks.forEach(a => {
-        const section = document.querySelector(a.getAttribute('href'));
+        const href = a.getAttribute('href');
+        // links para outras páginas (ex.: "sobre") não têm seção para observar
+        const section = href.startsWith('#') ? document.querySelector(href) : null;
         if (section) sectionIO.observe(section);
     });
 }
@@ -140,6 +126,19 @@ if (navToggle && navPanel) {
     navPanel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
     // se a tela for alargada com o menu aberto, fecha para não travar a rolagem
     window.matchMedia('(min-width: 861px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+}
+
+// ---------------------------------------------------------
+// PAUSAR ANIMAÇÕES
+// O botão da faixa rolando pausa tudo o que se move sem parar
+// na página (faixa, flutuação do hero e ondas dos botões).
+// ---------------------------------------------------------
+const motionToggle = document.getElementById('motionToggle');
+if (motionToggle) {
+    motionToggle.addEventListener('click', () => {
+        const paused = document.documentElement.classList.toggle('motion-paused');
+        motionToggle.setAttribute('aria-pressed', String(paused));
+    });
 }
 
 // ---------------------------------------------------------
@@ -286,5 +285,8 @@ if (modal) {
 document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
     closeProject();
-    if (navPanel && navPanel.classList.contains('open')) setMenu(false);
+    if (navPanel && navPanel.classList.contains('open')) {
+        setMenu(false);
+        navToggle.focus();
+    }
 });
